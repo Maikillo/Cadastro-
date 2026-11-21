@@ -1,52 +1,24 @@
 import java.util.Scanner;
 
 public class TestePessoa {
-
-	public static void main(String[] args) {
-		
-		Scanner exibir = new Scanner(System.in);
-		
-		 System.out.println("+-----------------+-------+--------------+");
-	     System.out.println("|   Nome      |  Idade      |  CPF       |");
-	     System.out.println("+-----------------+-------+--------------+\n\n");
-		
-		System.out.println("|   Digite os dados da primeira pessoa   |");
-		System.out.println("+-----------------+-------+--------------+");
-		System.out.print("|   Nome: ");
-		String nome1 = exibir.nextLine();
-		System.out.println("+-----------------+-------+--------------+");
-		System.out.print("|   Idade: ");
-		int idade1 = exibir.nextInt();
-		System.out.println("+-----------------+-------+--------------+");
-		System.out.print("|   Cpf: ");
-		int cpf1 = exibir.nextInt();
-		exibir.nextLine();
-		
-		System.out.println("\n\n+-----------------+-------+--------------+");
-		Pessoa pessoa1 = new Pessoa(nome1, idade1 , cpf1);
-		pessoa1.exibirPessoa();
-		System.out.println("+-----------------+-------+--------------+\n\n");
-		
-		Pessoa pessoa2 = new Pessoa();
-
-		System.out.println("|   Digite os dados da primeira pessoa   |");
-		System.out.println("+-----------------+-------+--------------+");
-		System.out.print("|   Nome: ");
-		String nome2 = exibir.nextLine();
-		
-		System.out.println("+-----------------+-------+--------------+");
-		System.out.print("|   Idade: ");
-		int idade2 = exibir.nextInt();
-		
-		System.out.println("+-----------------+-------+--------------+");
-		System.out.print("|   Cpf: ");
-		int cpf2 = exibir.nextInt();
-		
-		System.out.println("\n\n+-----------------+-------+--------------+");
-		pessoa2.alterarPessoa(nome2, idade2 , cpf2);
-		pessoa2.exibirPessoa();
-		System.out.println("+-----------------+-------+--------------+");
-		
-		exibir.close();
-		}
+    public static void main(String[] args) {
+        try (Scanner entrada = new Scanner(System.in)) {
+            for (int i = 1; i <= 2; i++) {
+                System.out.println("Dados da pessoa " + i + " (use dados fictícios):");
+                while (true) {
+                    try {
+                        System.out.print("Nome: "); if (!entrada.hasNextLine()) return;
+                        String nome = entrada.nextLine();
+                        System.out.print("Idade: "); if (!entrada.hasNextLine()) return;
+                        int idade = Integer.parseInt(entrada.nextLine());
+                        System.out.print("CPF (11 dígitos): "); if (!entrada.hasNextLine()) return;
+                        String cpf = entrada.nextLine().replaceAll("[.\\-\\s]", "");
+                        new Pessoa(nome, idade, cpf).exibirPessoa();
+                        break;
+                    } catch (IllegalArgumentException e) { System.out.println("Dados inválidos: " + e.getMessage()); }
+                }
+            }
+        }
+    }
 }
+
